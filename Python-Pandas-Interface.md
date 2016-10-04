@@ -1,0 +1,1 @@
+It's easy to access Pinto's http interface from Python.  
