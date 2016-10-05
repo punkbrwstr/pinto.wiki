@@ -8,7 +8,7 @@ def pintoFetch(statement):
     import pandas as pd
     import numpy as np
 
-    url = 'http://127.0.0.1:5555/pinto?'
+    url = 'http://127.0.0.1:5556/pinto?'
     params = urllib.urlencode({
       'statement': statement, 'omit_dates' : True
     })
