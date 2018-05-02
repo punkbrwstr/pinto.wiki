@@ -1,4 +1,4 @@
-These examples assume that the reader has downloaded a Pinto [release jar](/punkbrwstr/pinto/releases) and launched the interactive interpreter with the command ```java -jar extras.jar```.
+These examples assume that the reader has downloaded a Pinto [release jar](/punkbrwstr/pinto/releases) and launched the interactive interpreter with the command ```java -jar pinto-iex.jar```.
 
 
 At its most basic, Pinto can be used as a Reverse-Polish Notation calculator like an HP12C.  Entering floating point numbers will create columns with a constant values over time.  The ```eval``` function evaluates the expression and prints the resulting table.  ```eval``` defaults to a date range of just the current day.   
