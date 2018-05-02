@@ -44,3 +44,24 @@ pinto> 1 2 3 4 [0:2] + eval
 ║ 2018-05-02 │ 1   │ 2   │ 7         ║
 ╚════════════╧═════╧═════╧═══════════╝
 ```
+
+Indexers can include modifiers that allow additional functionality.  Adding the copy modifier ```&```  causes the indexer to pass copies of the indexed columns to the following function, leaving intact copies of the originals.
+```
+pinto> 1 2 3 4 [0:2&] + eval
+╔════════════╤═════╤═════╤═════╤═════╤═══════════╗
+║ Date       │ 1.0 │ 2.0 │ 3.0 │ 4.0 │ 3.0 4.0 + ║
+╠════════════╪═════╪═════╪═════╪═════╪═══════════╣
+║ 2018-05-02 │ 1   │ 2   │ 3   │ 4   │ 7         ║
+╚════════════╧═════╧═════╧═════╧═════╧═══════════╝
+```
+
+The repeat ```+``` modifier causes the indexer to repeated select columns until it no longer has enough columns.  Each indexed set of columns is operated on independently by the next function.
+```
+pinto> 1 2 3 4 [0:2+] + eval
+╔════════════╤═══════════╤═══════════╗
+║ Date       │ 1.0 2.0 + │ 3.0 4.0 + ║
+╠════════════╪═══════════╪═══════════╣
+║ 2018-05-02 │ 3         │ 7         ║
+╚════════════╧═══════════╧═══════════╝
+```
+
