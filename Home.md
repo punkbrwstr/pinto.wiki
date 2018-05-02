@@ -2,7 +2,8 @@
 
 ### Code examples
 
-[Getting started with Pinto](/punkbrwstr/pinto/wiki/Getting-started)
+[Getting started](/punkbrwstr/pinto/wiki/Getting-started)
+
 [Market data](/punkbrwstr/pinto/wiki/Market-data)
 
 ### Additional resources
