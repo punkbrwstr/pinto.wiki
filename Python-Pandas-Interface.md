@@ -1,24 +1,12 @@
-It's easy to access Pinto's http interface from Python.  
+It's easy to access Pinto's http interface from Python using Pandas.  
 
 ```
-def pintoFetch(statement):
-    import urllib
-    import urllib2
-    import json
-    import pandas as pd
-    import numpy as np
+import pandas as pd
+import urllib.parse
 
-    url = 'http://127.0.0.1:5556/pinto?'
-    params = urllib.urlencode({
-      'statement': statement, 'omit_dates' : True
-    })
-    response = json.loads(urllib2.urlopen(url + params).read())
-    if response['responseType'] == 'data':
-        return pd.DataFrame(np.asarray(response['data']).T,columns=response['columns'],
-                            index=pd.date_range(response['date_range']['start'],
-                                response['date_range']['end'],freq=response['date_range']['freq']))
-    elif response['responseType'] == 'messages':
-        return response['messages']
-    elif response['responseType'] == 'error':   
-        raise Exception(response['exception']['detailMessage'])
+def pinto(expression):
+    df = pd.read_csv("http://10.33.12.34:5556/pinto/csv?p="+urllib.parse.quote(expression),index_col=0,parse_dates=True)
+    if len(df.index) > 0:
+        df.index = pd.date_range(start=df.index[0],end=df.index[-1],freq=pd.infer_freq(df.index))
+    return df
 ```
