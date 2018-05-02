@@ -1,7 +1,7 @@
-These examples assume that the reader has downloaded a Pinto [release jar](/punkbrwstr/pinto/releases) and have launched the interpreter (```java -jar extras.jar```).
+These examples assume that the reader has downloaded a Pinto [release jar](/punkbrwstr/pinto/releases) and launched the interactive interpreter with the command ```java -jar extras.jar```.
 
 
-The most basic usage of Pinto is as a Reverse-Polish Notation calculator like an HP12C.  Entering floating point numbers will create columns in the table with a constant values over time.  The ```eval``` function evaluates the expression and prints the resulting table.  It defaults to a date range of just the current day.   
+At its most basic, Pinto can be used as a Reverse-Polish Notation calculator like an HP12C.  Entering floating point numbers will create columns with a constant values over time.  The ```eval``` function evaluates the expression and prints the resulting table.  ```eval``` defaults to a date range of just the current day.   
 ```
 pinto> 1 1 eval
 ╔════════════╤═════╤═════╗
@@ -11,7 +11,7 @@ pinto> 1 1 eval
 ╚════════════╧═════╧═════╝
 ```
 
-Operator functions like ```+``` come after their operands.  In this case ```+``` removes both columns from the table and adds a column with the resulting sum.
+Operators like ```+``` come after their operands.  In this case ```+``` removes both columns from the table and adds a column with the resulting sum.
 ```
 pinto> 1 1 + eval
 ╔════════════╤═══════════╗
@@ -21,7 +21,7 @@ pinto> 1 1 + eval
 ╚════════════╧═══════════╝
 ```
 
-Every Pinto expression can be evaluated over any range of dates.  We specify the range over which we want the ```eval``` function to evaluate the table by adding date arguments before it.
+Pinto expressions can be evaluated over any range of dates.  We specify the range over which we want the ```eval``` function to evaluate the table by adding date arguments before it.
 ```
 pinto> 1 1 + 2018-04-27 2018-05-01 eval
 ╔════════════╤═══════════╗
@@ -33,4 +33,14 @@ pinto> 1 1 + 2018-04-27 2018-05-01 eval
 ╟────────────┼───────────╢
 ║ 2018-05-01 │ 2         ║
 ╚════════════╧═══════════╝
+```
+
+Adding an indexer (denoted by square braces ```[]```) allows us to select which columns we want the operator to operate on.  There are a variety of ways to index the columns, but the basic one is Python-style ordinal ranges ```[``` *start index inclusive*```:```*end index exclusive*```]```.  Because the columns are orginized in a stack, the zeroth column is the most recently entered, or rightmost, column.
+```
+pinto> 1 2 3 4 [0:2] + eval
+╔════════════╤═════╤═════╤═══════════╗
+║ Date       │ 1.0 │ 2.0 │ 3.0 4.0 + ║
+╠════════════╪═════╪═════╪═══════════╣
+║ 2018-05-02 │ 1   │ 2   │ 7         ║
+╚════════════╧═════╧═════╧═══════════╝
 ```
