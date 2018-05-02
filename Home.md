@@ -2,10 +2,10 @@
 
 ### Code examples
 
+[Getting started with Pinto](/punkbrwstr/pinto/wiki/Getting-started-with-Pinto)
 
 
-
-### Additional Resources
+### Additional resources
 
 [Python Interface](/punkbrwstr/pinto/wiki/Python-Pandas-Interface)
 
